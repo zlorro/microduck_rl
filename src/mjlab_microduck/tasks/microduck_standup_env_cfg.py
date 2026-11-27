@@ -507,7 +507,8 @@ def make_microduck_standup_env_cfg(
     )
 
     cfg.rewards["body_ang_vel"].params["asset_cfg"].body_names = ("trunk_base",)
-    cfg.rewards["body_ang_vel"].weight = -0.05      # motion-blocker: kept LIGHT (velocity value)
+    # Zorba 2026-11-25: halved per the freeze note above (prone recovery never learned in a 15k run).
+    cfg.rewards["body_ang_vel"].weight = -0.025     # motion-blocker: kept LIGHT (velocity value)
     cfg.rewards["angular_momentum"].weight = -0.02  # velocity value
     cfg.rewards.pop("soft_landing", None)           # velocity removes it
 
