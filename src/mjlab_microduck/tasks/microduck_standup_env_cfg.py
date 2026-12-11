@@ -944,6 +944,7 @@ def make_microduck_standup_env_cfg(
     # skill gets discovered under light smoothing, then damping tightens.
     # (Old note, still relevant: a -1.2 end once blocked back-recovery; -1.0 is
     # the ceiling. With the ÷4 task scale this -1.0 now actually bites.)
+    # Zorba 2026-12-11: end softened to -0.6 per the freeze note above (step 2; step 1 body_ang_vel -0.025 did not restore prone recovery, 3 seeds).
     cfg.curriculum["action_rate_weight"] = CurriculumTermCfg(
         func=microduck_mdp.reward_weight,
         params={
@@ -953,8 +954,8 @@ def make_microduck_standup_env_cfg(
                 {"step": 500 * 24,   "weight": -0.2},
                 {"step": 750 * 24,   "weight": -0.4},
                 {"step": 1000 * 24,  "weight": -0.6},
-                {"step": 1250 * 24,  "weight": -0.8},
-                {"step": 1500 * 24,  "weight": -1.0},
+                {"step": 1250 * 24,  "weight": -0.6},
+                {"step": 1500 * 24,  "weight": -0.6},
             ],
         },
     )
